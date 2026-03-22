@@ -1,0 +1,8 @@
+package restaurante;
+
+public class Plato extends Producto{
+    public Plato(String nombre, double precio) {
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+}
