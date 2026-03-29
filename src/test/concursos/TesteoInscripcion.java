@@ -7,13 +7,12 @@ import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TesteoInscripcion {
-
     //se inscribe un dia que no sea el de apertura
     @Test
     public void inscripcionNormal() {
         Concurso concurso = new Concurso(LocalDate.now().minusDays(1), LocalDate.now().plusDays(5));
 
-        Participante p = new Participante();
+        Participante p = new Participante("Juan");
 
         p.inscribirse(concurso);
 
@@ -25,7 +24,7 @@ public class TesteoInscripcion {
     public void inscripcionPrimerDiaDa10Puntos() {
         Concurso concurso = new Concurso(LocalDate.now(), LocalDate.now().plusDays(5));
 
-        Participante p = new Participante();
+        Participante p = new Participante("Pedro");
 
         p.inscribirse(concurso);
 
@@ -36,7 +35,7 @@ public class TesteoInscripcion {
     public void inscripcionPrimerDia() {
         Concurso concurso = new Concurso(LocalDate.now(), LocalDate.now().plusDays(5));
 
-        Participante p = new Participante();
+        Participante p = new Participante("Julian");
 
         p.inscribirse(concurso);
 
@@ -47,7 +46,7 @@ public class TesteoInscripcion {
     @Test
     public void antesDeApertura(){
         Concurso concurso = new Concurso(LocalDate.now().plusDays(1), LocalDate.now().plusDays(5));
-        Participante p = new Participante();
+        Participante p = new Participante("Alberto");
 
         Exception ex = assertThrows(IllegalStateException.class, () -> p.inscribirse(concurso));
 
@@ -57,7 +56,7 @@ public class TesteoInscripcion {
     @Test
     public void despuesDeApertura(){
         Concurso concurso = new Concurso(LocalDate.now().minusDays(5), LocalDate.now().minusDays(1));
-        Participante p = new Participante();
+        Participante p = new Participante("Maria");
 
         Exception ex = assertThrows(IllegalStateException.class, () -> p.inscribirse(concurso));
 
@@ -69,7 +68,7 @@ public class TesteoInscripcion {
     public void participanteYaInscripto() {
         Concurso concurso = new Concurso(LocalDate.now(), LocalDate.now().plusDays(5));
 
-        Participante p = new Participante();
+        Participante p = new Participante("Rosa");
 
         p.inscribirse(concurso);
 
@@ -85,6 +84,22 @@ public class TesteoInscripcion {
 
         assertEquals(Concurso.FIN_ANTES_DE_INICIO, ex.getMessage());
 
+    }
+
+    //se inscribe un dia que no sea el de apertura
+    @Test
+    public void inscripcionesMultiples() {
+        Concurso concurso = new Concurso(LocalDate.now().minusDays(1), LocalDate.now().plusDays(5));
+
+        Participante p = new Participante("Juan");
+        Participante p2 = new Participante("Juana");
+        Participante p3 = new Participante("Juan Emilio");
+
+        p.inscribirse(concurso);
+        p2.inscribirse(concurso);
+        p3.inscribirse(concurso);
+
+        assertTrue(concurso.isInscripto(p) && concurso.isInscripto(p2) && concurso.isInscripto(p3));
     }
 
 

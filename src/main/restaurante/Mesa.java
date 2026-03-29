@@ -1,5 +1,10 @@
 package restaurante;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.*;
+import java.io.FileWriter;
+
 public class Mesa {
     private int capacidad;
     private Pedido pedido;
@@ -72,8 +77,20 @@ public class Mesa {
 
         System.out.println("Total Final: " + (totalDescontado + propinaInt) + "\n");
 
+        //escribirTxt(totalDescontado + propinaInt);
+
         return totalDescontado + propinaInt;
 
 
+    }
+
+    private void escribirTxt(double monto){
+        try {
+            FileWriter writer = new FileWriter("src/main/restaurante/datos/fechaMonto.txt", true);
+            writer.write(LocalDate.now() + "||" + monto + "\n");
+            writer.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
