@@ -1,4 +1,4 @@
-package restaurante;
+package restaurante.modelo;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -9,6 +9,8 @@ public class Mesa {
     private int capacidad;
     private Pedido pedido;
     private Menu menu;
+    private List<Venta> ventas = new ArrayList<>();
+
     public static String PLATO_INEXISTENTE = "Plato inexistente";//
     public static String BEBIDA_INEXISTENTE = "Bebida inexistente";//
     public static String CANTIDAD_INVALIDA = "Cantidad invalida";//
@@ -35,7 +37,7 @@ public class Mesa {
     }
 
     public void elegirBebida(int numBebida, int cantidad, int tamanio){
-        if (numBebida < 0 || numBebida >= menu.getPlatos().size()) {
+        if (numBebida < 0 || numBebida >= menu.getBebidas().size()) {
             throw new IllegalArgumentException(BEBIDA_INEXISTENTE);
         }
 
@@ -43,7 +45,7 @@ public class Mesa {
             throw new IllegalArgumentException(CANTIDAD_INVALIDA);
         }
 
-        if(tamanio<Bebida.CHICO || tamanio>Bebida.GRANDE){
+        if(tamanio< Bebida.CHICO || tamanio>Bebida.GRANDE){
             throw new IllegalArgumentException(TAMANIO_INVALIDO);
         }
 
@@ -74,20 +76,24 @@ public class Mesa {
 
         double totalDescontado = tarjeta.aplicarDescuento(pedido);
         double propinaInt = totalDescontado * propina;
+        double totalFinal = totalDescontado + propinaInt;
 
         System.out.println("Total Final: " + (totalDescontado + propinaInt) + "\n");
 
-        //escribirTxt(totalDescontado + propinaInt);
+        Venta venta = new Venta(totalFinal, LocalDate.now());
+        ventas.add(venta);
+
+        escribirTxt(venta);
 
         return totalDescontado + propinaInt;
 
 
     }
 
-    private void escribirTxt(double monto){
+    private void escribirTxt(Venta venta){
         try {
-            FileWriter writer = new FileWriter("src/main/restaurante/datos/fechaMonto.txt", true);
-            writer.write(LocalDate.now() + "||" + monto + "\n");
+            FileWriter writer = new FileWriter("src/main/restaurante/datos/venta.txt", true);
+            writer.write(venta.toFileFormat() + "\n");
             writer.close();
         } catch (IOException e) {
             throw new RuntimeException(e);

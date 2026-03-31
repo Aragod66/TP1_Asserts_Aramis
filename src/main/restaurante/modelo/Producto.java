@@ -1,4 +1,4 @@
-package restaurante;
+package restaurante.modelo;
 
 public class Producto {
     protected String nombre;

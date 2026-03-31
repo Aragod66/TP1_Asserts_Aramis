@@ -1,6 +1,10 @@
 package restaurante;
 
 import org.junit.jupiter.api.Test;
+import restaurante.modelo.Mesa;
+import restaurante.modelo.Pedido;
+import restaurante.modelo.Visa;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TesteoOtros {

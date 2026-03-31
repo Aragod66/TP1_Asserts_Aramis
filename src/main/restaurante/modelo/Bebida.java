@@ -1,6 +1,6 @@
-package restaurante;
+package restaurante.modelo;
 
-public class Bebida extends Producto{
+public class Bebida extends Producto {
     public static int CHICO = 0;
     public static int MEDIANO = 1;
     public static int GRANDE = 2;
