@@ -1,12 +1,23 @@
 package restaurante.modelo;
 
 public class Bebida extends Producto {
-    public static int CHICO = 0;
-    public static int MEDIANO = 1;
-    public static int GRANDE = 2;
+
+    public static final int CHICO = 1;
+    public static final int MEDIANO = 2;
+    public static final int GRANDE = 3;
 
     public Bebida(String nombre, double precio) {
-        this.nombre = nombre;
-        this.precio = precio;
+        super(nombre, precio);
+    }
+
+    @Override
+    public double calcularSubtotal(int cantidad, int tamanio) {
+        double multiplicador = switch (tamanio) {
+            case MEDIANO -> 1.4;
+            case GRANDE -> 1.7;
+            default -> 1;
+        };
+
+        return precio * cantidad * multiplicador;
     }
 }

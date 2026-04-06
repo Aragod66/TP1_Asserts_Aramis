@@ -1,5 +1,7 @@
 package restaurante.modelo;
 
+import restaurante.db.VentaDAO;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.*;
@@ -9,7 +11,7 @@ public class Mesa {
     private int capacidad;
     private Pedido pedido;
     private Menu menu;
-    private List<Venta> ventas = new ArrayList<>();
+    //private List<Venta> ventas = new ArrayList<>();
 
     public static String PLATO_INEXISTENTE = "Plato inexistente";//
     public static String BEBIDA_INEXISTENTE = "Bebida inexistente";//
@@ -78,10 +80,11 @@ public class Mesa {
         double propinaInt = totalDescontado * propina;
         double totalFinal = totalDescontado + propinaInt;
 
-        System.out.println("Total Final: " + (totalDescontado + propinaInt) + "\n");
-
         Venta venta = new Venta(totalFinal, LocalDate.now());
-        ventas.add(venta);
+        //ventas.add(venta);
+
+        VentaDAO dao = new VentaDAO();
+        dao.guardar(venta);
 
         escribirTxt(venta);
 

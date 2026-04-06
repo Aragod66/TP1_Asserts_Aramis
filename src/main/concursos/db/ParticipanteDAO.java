@@ -12,7 +12,7 @@ public class ParticipanteDAO {
     public void guardar(Participante participante) {
         String sql = "INSERT INTO Participante (nombre, puntos) VALUES (?, ?)";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, participante.getNombre());
@@ -22,7 +22,7 @@ public class ParticipanteDAO {
 
             ResultSet rs = stmt.getGeneratedKeys();
             if (rs.next()) {
-                participante.setIdParticipante(rs.getInt(1)); // 🔥 clave
+                participante.setIdParticipante(rs.getInt(1));
             }
 
         } catch (Exception e) {
@@ -34,7 +34,7 @@ public class ParticipanteDAO {
     public void actualizarPuntos(Participante participante) {
         String sql = "UPDATE Participante SET puntos = ? WHERE id_participante = ?";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, participante.consultarPuntos());
@@ -51,7 +51,7 @@ public class ParticipanteDAO {
     public Participante buscarPorId(int id) {
         String sql = "SELECT * FROM Participante WHERE id_participante = ?";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
@@ -77,7 +77,7 @@ public class ParticipanteDAO {
         String sql = "SELECT * FROM Participante";
         List<Participante> lista = new ArrayList<>();
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 

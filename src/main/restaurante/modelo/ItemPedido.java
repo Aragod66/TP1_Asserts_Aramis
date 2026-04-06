@@ -7,36 +7,18 @@ public class ItemPedido {
     private int tamanio;
 
     public ItemPedido(Producto producto, int cantidad) {
-        this.producto = producto;
-        this.cantidad = cantidad;
-
+        //llamo al otro constructor
+        this(producto, cantidad, 1);
     }
+
     public ItemPedido(Producto producto, int cantidad, int tamanio) {
         this.producto = producto;
         this.cantidad = cantidad;
         this.tamanio = tamanio;
-
     }
 
     public double getSubtotal() {
-        if(esBebida()){
-            double precioTamanio = 1;
-            if(tamanio == Bebida.MEDIANO){
-                precioTamanio = 1.4;
-            } else if (tamanio == Bebida.GRANDE) {
-                precioTamanio = 1.7;
-            }
-            return producto.getPrecio() * cantidad * precioTamanio;
-        }
-        return producto.getPrecio() * cantidad;
-    }
-
-    public boolean esBebida() {
-        return producto instanceof Bebida;
-    }
-
-    public boolean esPlato() {
-        return producto instanceof Plato;
+        return producto.calcularSubtotal(cantidad, tamanio);
     }
 }
 

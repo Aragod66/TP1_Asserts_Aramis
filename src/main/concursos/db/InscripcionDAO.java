@@ -9,7 +9,7 @@ public class InscripcionDAO {
 
         String sql = "INSERT INTO Inscripcion (id_concurso, id_participante, fecha_inscripcion) VALUES (?, ?, ?)";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, idConcurso);
@@ -27,7 +27,7 @@ public class InscripcionDAO {
 
         String sql = "SELECT 1 FROM Inscripcion WHERE id_concurso = ? AND id_participante = ?";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, idConcurso);

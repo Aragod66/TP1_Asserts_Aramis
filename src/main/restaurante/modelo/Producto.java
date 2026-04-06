@@ -1,11 +1,15 @@
 package restaurante.modelo;
 
-public class Producto {
+public abstract class Producto {
+
     protected String nombre;
     protected double precio;
 
-    public double getPrecio() {
-        return precio;
+    public Producto(String nombre, double precio) {
+        this.nombre = nombre;
+        this.precio = precio;
     }
+
+    public abstract double calcularSubtotal(int cantidad, int tamanio);
 }
 

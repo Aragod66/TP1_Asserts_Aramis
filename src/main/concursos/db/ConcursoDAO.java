@@ -3,7 +3,6 @@ package concursos.db;
 import concursos.modelo.Concurso;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +12,7 @@ public class ConcursoDAO {
     public void guardar(Concurso concurso) {
         String sql = "INSERT INTO Concurso (fecha_apertura, fecha_clausura) VALUES (?, ?)";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setDate(1, Date.valueOf(concurso.getFechaApertura()));
@@ -35,7 +34,7 @@ public class ConcursoDAO {
     public Concurso buscarPorId(int id) {
         String sql = "SELECT * FROM Concurso WHERE id_concurso = ?";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
@@ -61,7 +60,7 @@ public class ConcursoDAO {
         String sql = "SELECT * FROM Concurso";
         List<Concurso> lista = new ArrayList<>();
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
@@ -84,7 +83,7 @@ public class ConcursoDAO {
     public void eliminar(int id) {
         String sql = "DELETE FROM Concurso WHERE id_concurso = ?";
 
-        try (Connection conn = ConexionDB.getConnection();
+        try (Connection conn = concursos.db.ConexionDB.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, id);
