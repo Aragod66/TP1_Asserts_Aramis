@@ -1,14 +1,8 @@
 package concursos.modelo;
 
-import concursos.db.ConcursoDAO;
-import concursos.db.InscripcionDAO;
 import concursos.service.InscripcionRepository;
 import org.mailtrap.EmailSender;
 
-
-//imports necesarios para la version en la que escribia en un txt
-// import java.io.FileWriter;
-// import java.io.IOException;
 
 import java.time.LocalDate;
 
@@ -38,20 +32,6 @@ public class Concurso {
         this.fechaClausura = clausura;
     }
 
-    // Guardar
-    public void guardar() {
-        new ConcursoDAO().guardar(this);
-    }
-
-    // NUEVO isInscripto (con BD)
-    public boolean isInscripto(Participante participante) {
-        if (participante.getIdParticipante() == 0) {
-            throw new IllegalStateException("El participante no está");
-        }
-
-        InscripcionDAO dao = new InscripcionDAO();
-        return dao.existeInscripcion(this.idConcurso, participante.getIdParticipante());
-    }
 
     // Lógica de inscripcion
     public void inscribir(Participante participante, InscripcionRepository repo, EmailSender emailSender) {
@@ -92,9 +72,6 @@ public class Concurso {
     }
 
     // Getters
-    public int getIdConcurso() {
-        return idConcurso;
-    }
 
     public LocalDate getFechaApertura() {
         return fechaApertura;

@@ -2,22 +2,20 @@ package restaurante.modelo;
 
 import restaurante.service.VentaRepository;
 
-import java.io.IOException;
 import java.time.LocalDate;
-import java.io.FileWriter;
+
 
 public class Mesa {
     private int capacidad;
     private Pedido pedido;
     private Menu menu;
-    //private List<Venta> ventas = new ArrayList<>();
 
-    public static String PLATO_INEXISTENTE = "Plato inexistente";//
-    public static String BEBIDA_INEXISTENTE = "Bebida inexistente";//
-    public static String CANTIDAD_INVALIDA = "Cantidad invalida";//
-    public static String PEDIDO_NO_CONFIRMADO = "El pedido no fue confirmado";//
-    public static String PROPINA_INVALIDA = "Propina invalida";//
-    public static String TAMANIO_INVALIDO = "tamanio invalido";//
+    public static String PLATO_INEXISTENTE = "Plato inexistente";
+    public static String BEBIDA_INEXISTENTE = "Bebida inexistente";
+    public static String CANTIDAD_INVALIDA = "Cantidad invalida";
+    public static String PEDIDO_NO_CONFIRMADO = "El pedido no fue confirmado";
+    public static String PROPINA_INVALIDA = "Propina invalida";
+    public static String TAMANIO_INVALIDO = "tamanio invalido";
 
     public Mesa(int capacidad) {
         this.capacidad = capacidad;
@@ -52,14 +50,6 @@ public class Mesa {
 
         Producto producto = menu.getBebida(numBebida);
         pedido.agregarBebida(producto, cantidad,tamanio);
-    }
-
-    public void mostrarMenuPlato(){
-        System.out.println(menu.getPlatos());
-    }
-
-    public void mostrarMenuBebida(){
-        System.out.println(menu.getBebidas());
     }
 
     public void terminarPedido(){
